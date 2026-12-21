@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UrbanNest Realty — Demo Property Portal</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">UrbanNest<span>Realty</span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">☰</button>
+      <nav id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#listings">Properties</a>
+        <a href="#enquiry">Enquiry</a>
+        <a href="https://wa.me/919876543210?text=Hello%20UrbanNest%20Realty%2C%20I%20would%20like%20to%20inquire%20about%20a%20property." target="_blank" rel="noopener noreferrer" class="btn-wa-nav">WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="container hero-content">
+      <h1>Find Your Next Home with Confidence</h1>
+      <p>Browse curated residential and commercial demo listings across Pune, Mumbai, and Bengaluru. Built as a training prototype using fictional sample data.</p>
+      <a href="#listings" class="btn-primary">Explore Listings</a>
+    </div>
+  </section>
+
+  <section id="listings" class="container section">
+    <div class="section-header">
+      <h2>Featured Properties</h2>
+      <p class="muted">Filter by city, property type, or budget to narrow down sample listings.</p>
+    </div>
+
+    <div class="filters">
+      <input type="text" id="searchInput" placeholder="Search title or locality..." />
+      <select id="cityFilter">
+        <option value="All">All Cities</option>
+        <option value="Pune">Pune</option>
+        <option value="Mumbai">Mumbai</option>
+        <option value="Bengaluru">Bengaluru</option>
+      </select>
+      <select id="typeFilter">
+        <option value="All">All Types</option>
+        <option value="Apartment">Apartment</option>
+        <option value="Villa">Villa</option>
+        <option value="Studio">Studio</option>
+      </select>
+      <select id="budgetFilter">
+        <option value="All">Any Budget</option>
+        <option value="60">Under ₹60 Lakh</option>
+        <option value="120">Under ₹1.2 Cr</option>
+        <option value="250">Under ₹2.5 Cr</option>
+      </select>
+      <button id="resetFilters" class="btn-secondary">Reset</button>
+    </div>
+
+    <div id="propertyGrid" class="property-grid"></div>
+    <p id="noResults" class="no-results hidden">No properties match your selected filters.</p>
+  </section>
+
+  <section id="enquiry" class="section bg-light">
+    <div class="container enquiry-wrap">
+      <div>
+        <h2>Schedule a Site Visit</h2>
+        <p class="muted">Submit your details and we will confirm your demo enquiry instantly. For quick questions, use WhatsApp.</p>
+        <a id="waGeneralBtn" href="https://wa.me/919876543210?text=Hello%20UrbanNest%20Realty%2C%20I%20want%20to%20schedule%20a%20site%20visit." target="_blank" rel="noopener noreferrer" class="btn-wa">Chat on WhatsApp</a>
+        <p class="demo-note"><strong>Demo Note:</strong> All listings and prices are fictional. Form submissions are saved locally in browser memory only.</p>
+      </div>
+
+      <form id="enquiryForm" class="card form-card" novalidate>
+        <div class="form-group">
+          <label for="fullName">Full Name *</label>
+          <input type="text" id="fullName" placeholder="e.g. Aarav Kulkarni" required />
+          <small class="error-msg" id="nameError"></small>
+        </div>
+        <div class="form-group">
+          <label for="phone">Phone Number (10 digits) *</label>
+          <input type="tel" id="phone" placeholder="e.g. 9876543210" required />
+          <small class="error-msg" id="phoneError"></small>
+        </div>
+        <div class="form-group">
+          <label for="email">Email Address *</label>
+          <input type="email" id="email" placeholder="e.g. aarav@example.com" required />
+          <small class="error-msg" id="emailError"></small>
+        </div>
+        <div class="form-group">
+          <label for="selectedProperty">Interested Property</label>
+          <input type="text" id="selectedProperty" placeholder="Optional: select from a property card" />
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" rows="3" placeholder="Preferred visit date or requirements..."></textarea>
+        </div>
+        <button type="submit" id="submitBtn" class="btn-primary full-width">Submit Enquiry</button>
+        <div id="formSuccess" class="success-banner hidden"></div>
+      </form>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 UrbanNest Realty (Fictional Training Prototype) — Built for XpertStim Internship Practice.</p>
+    </div>
+  </footer>
+
+  <!-- Property Detail Modal -->
+  <div id="detailModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+      <button id="closeModal" class="modal-close" aria-label="Close modal">×</button>
+      <img id="modalImage" src="" alt="" class="modal-img" />
+      <div class="modal-body">
+        <span id="modalBadge" class="badge"></span>
+        <h3 id="modalTitle"></h3>
+        <p id="modalLocation" class="muted"></p>
+        <p id="modalPrice" class="price-lg"></p>
+        <p id="modalDesc"></p>
+        <div id="modalSpecs" class="specs"></div>
+        <div class="modal-actions">
+          <button id="modalEnquireBtn" class="btn-primary">Enquire About This Property</button>
+          <a id="modalWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn-wa">WhatsApp Agent</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
